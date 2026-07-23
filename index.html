@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Learning Agent - Interactive UNIT-I Tutor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-icon">J</div>
+        <div>
+          <h1 class="brand-name">Java Agent</h1>
+          <span style="font-size: 0.75rem; color: var(--text-muted);">UNIT-I Learning Engine</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a class="nav-item active" data-panel="syllabus">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+          Syllabus Explorer
+        </a>
+        <a class="nav-item" data-panel="visualizer">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+          </svg>
+          JVM Memory Visualizer
+        </a>
+        <a class="nav-item" data-panel="playground">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          Code Sandbox
+        </a>
+        <a class="nav-item" data-panel="chat">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+          </svg>
+          AI Chat Tutor
+        </a>
+        <a class="nav-item" data-panel="quiz">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+          Quiz Assessment
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Interactive Agent Mode</p>
+        <p style="margin-top: 4px;">Press Esc to toggle focus</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Panel 1: Syllabus Explorer -->
+      <section id="syllabus" class="panel active">
+        <header class="panel-header">
+          <div>
+            <h2 class="panel-title">Java Syllabus Explorer</h2>
+            <p class="panel-subtitle">Master the fundamentals of Java and OOP (UNIT-I Syllabus)</p>
+          </div>
+        </header>
+
+        <div class="syllabus-scroll-container" id="syllabus-list">
+          <!-- Syllabus Cards will be injected dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Panel 2: JVM Memory Visualizer -->
+      <section id="visualizer" class="panel">
+        <header class="panel-header">
+          <div>
+            <h2 class="panel-title">JVM Memory Visualizer</h2>
+            <p class="panel-subtitle">Witness bytecode execution and heap/stack mapping step-by-step</p>
+          </div>
+        </header>
+
+        <div class="simulator-layout">
+          <!-- Visualizer Preset Panel -->
+          <div class="preset-panel">
+            <h4 style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px;">EXECUTION PRESETS</h4>
+            <button class="preset-btn active" data-preset="objectCreation">
+              <strong>Object Instantiation</strong>
+              <span class="preset-desc">See constructors, heap allocation & pointer references</span>
+            </button>
+            <button class="preset-btn" data-preset="arrayMemory">
+              <strong>Array Allocation</strong>
+              <span class="preset-desc">Inspect multi-element arrays in contiguous heap memory</span>
+            </button>
+            <button class="preset-btn" data-preset="stringPool">
+              <strong>String Pool Comparison</strong>
+              <span class="preset-desc">Contrast literal assignments vs new operator heap objects</span>
+            </button>
+            <button class="preset-btn" data-preset="methodOverloading">
+              <strong>Method Overloading</strong>
+              <span class="preset-desc">Watch stack frames push for matching method signatures</span>
+            </button>
+            <button class="preset-btn" data-preset="thisReference">
+              <strong>this Reference</strong>
+              <span class="preset-desc">Observe the 'this' keyword pointing back to instance context</span>
+            </button>
+          </div>
+
+          <!-- Interactive Simulator Area -->
+          <div class="sim-workspace">
+            <div class="sim-controls">
+              <div class="control-info">
+                <span id="sim-status-badge" style="background: rgba(59, 130, 246, 0.2); color: var(--accent-cyan); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-right: 12px;">READY</span>
+                <span id="sim-step-info" style="font-size: 0.85rem; color: var(--text-secondary);">Step 0 of 0</span>
+              </div>
+              <div class="control-buttons">
+                <button class="btn" id="btn-sim-reset">
+                  <svg style="width:16px;height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 8H18.5" /></svg>
+                  Reset
+                </button>
+                <button class="btn btn-primary" id="btn-sim-step">
+                  <svg style="width:16px;height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7" /></svg>
+                  Step
+                </button>
+                <button class="btn btn-success" id="btn-sim-play">
+                  <svg style="width:16px;height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
+                  Play Auto
+                </button>
+              </div>
+            </div>
+
+            <!-- Main memory layout -->
+            <div class="sim-visual-grid">
+              <!-- Left Column: Code Overlay & Stack Frame -->
+              <div style="display:flex; flex-direction:column; gap:16px; height:100%; overflow:hidden;">
+                <!-- Code Line Inspector -->
+                <div class="sim-box" style="flex: 1;">
+                  <div class="sim-box-title">JVM Instruction Overlay</div>
+                  <div class="sim-box-content" style="padding: 0;">
+                    <div class="visualizer-code-overlay" id="visualizer-code-block" style="height: 100%; max-height: none; margin: 0; border: none; background: transparent;">
+                      <!-- Populated dynamically via JS -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Call Stack -->
+                <div class="sim-box" style="flex: 1.2;">
+                  <div class="sim-box-title">
+                    <span>Call Stack</span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Frame allocation</span>
+                  </div>
+                  <div class="sim-box-content" id="jvm-stack-area">
+                    <!-- Dynamic stack frames here -->
+                    <div class="console-info" style="text-align:center; padding: 20px;">Click 'Step' to allocate local variables onto stack frames.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Heap & String Pool -->
+              <div style="display:flex; flex-direction:column; gap:16px; height:100%; overflow:hidden;">
+                <!-- Heap -->
+                <div class="sim-box" style="flex: 1.2;">
+                  <div class="sim-box-title">
+                    <span>Java Heap Memory</span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Object allocations</span>
+                  </div>
+                  <div class="sim-box-content" id="jvm-heap-area">
+                    <!-- Dynamic objects here -->
+                    <div class="console-info" style="text-align:center; padding: 20px;">Objects created via 'new' will be instantiated here with references.</div>
+                  </div>
+                </div>
+
+                <!-- String pool -->
+                <div class="sim-box" style="flex: 0.8;">
+                  <div class="sim-box-title">
+                    <span>String Constant Pool</span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Literal cache</span>
+                  </div>
+                  <div class="sim-box-content" id="jvm-pool-area">
+                    <!-- Dynamic string pool items here -->
+                    <div class="console-info" style="text-align:center; padding: 20px;">Literal Strings point to shared pool entries.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 3: Code Sandbox Playground -->
+      <section id="playground" class="panel">
+        <header class="panel-header">
+          <div>
+            <h2 class="panel-title">Java Playground Sandbox</h2>
+            <p class="panel-subtitle">Write custom Java statements and witness simulated console compilations</p>
+          </div>
+          <div>
+            <button class="btn btn-primary" id="btn-run-code">
+              <svg style="width:16px;height:16px;" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
+              Compile & Run
+            </button>
+          </div>
+        </header>
+
+        <div class="playground-grid">
+          <div class="editor-container">
+            <div class="editor-header">
+              <div class="editor-title">
+                <span class="code-lang">Main.java</span>
+              </div>
+              <button class="code-btn" id="btn-clear-code">Clear Editor</button>
+            </div>
+            <textarea class="editor-textarea" id="code-editor" spellcheck="false">// Java Programming Sandbox
+public class Main {
+    public static void main(String[] args) {
+        // Try writing assignments, loops, prints, or string comparisons:
+        int value = 42;
+        System.out.println("Hello, Java Student!");
+        System.out.println("Value is: " + value);
+        
+        for (int i = 0; i < 3; i++) {
+            System.out.println("Iteration: " + i);
+        }
+    }
+}</textarea>
+          </div>
+
+          <div class="console-container">
+            <div class="console-header">
+              <div class="editor-title">Output Terminal</div>
+              <button class="code-btn" id="btn-clear-console">Clear Console</button>
+            </div>
+            <div class="console-output" id="console-screen">
+              <span class="console-info">Press 'Compile & Run' to execute code. Java syntax checker will notify you of syntax errors.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 4: AI Chat Tutor -->
+      <section id="chat" class="panel">
+        <header class="panel-header">
+          <div>
+            <h2 class="panel-title">AI Chat Tutor</h2>
+            <p class="panel-subtitle">Chat with your programming agent to clarify Java Unit-I syllabus concepts</p>
+          </div>
+        </header>
+
+        <div class="chat-grid">
+          <div class="glass-card chat-box">
+            <div class="chat-messages" id="chat-thread">
+              <div class="chat-msg tutor">
+                <div class="avatar tutor-avatar">A</div>
+                <div class="msg-bubble">
+                  <p>Hello! I am your <strong>Java Programming Agent</strong>. I specialize in the <strong>UNIT-I syllabus</strong>.</p>
+                  <p>I can help you understand <strong>Object-Oriented Programming (OOP)</strong> concepts, **JVM Architecture**, <strong>arrays</strong>, **method overloading**, the <strong>String pool</strong>, and more. What would you like to explore today?</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="chat-input-area">
+              <input type="text" class="chat-input" id="chat-input-box" placeholder="Ask about variables, JVM, OOP concepts or method overloading...">
+              <button class="btn btn-primary" id="btn-send-chat" style="padding: 12px 24px;">Send</button>
+            </div>
+          </div>
+
+          <div class="chat-suggestions">
+            <h4 style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px;">SUGGESTED QUESTIONS</h4>
+            
+            <div class="suggestion-card" data-prompt="What are the main components of JVM?">
+              <div class="suggestion-title">JVM Architecture</div>
+              <div class="suggestion-desc">Explain the role of Class Loader, Heap, Stack and JIT compiler.</div>
+            </div>
+
+            <div class="suggestion-card" data-prompt="Explain Method Overloading with a simple code snippet.">
+              <div class="suggestion-title">Method Overloading</div>
+              <div class="suggestion-desc">How does Java resolve overloaded methods at compile time?</div>
+            </div>
+
+            <div class="suggestion-card" data-prompt="What is the difference between String s1 = &quot;hello&quot; and String s2 = new String(&quot;hello&quot;)?">
+              <div class="suggestion-title">String Constant Pool</div>
+              <div class="suggestion-desc">Understand memory optimization and referencing in String class.</div>
+            </div>
+
+            <div class="suggestion-card" data-prompt="Explain OOPs principles.">
+              <div class="suggestion-title">OOP Principles</div>
+              <div class="suggestion-desc">Break down Abstraction, Encapsulation, Inheritance, and Polymorphism.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Panel 5: Quiz Assessment -->
+      <section id="quiz" class="panel">
+        <header class="panel-header">
+          <div>
+            <h2 class="panel-title">Quiz & Assessment</h2>
+            <p class="panel-subtitle">Test your knowledge of the UNIT-I syllabus concepts</p>
+          </div>
+        </header>
+
+        <div class="quiz-container">
+          <div class="glass-card quiz-card" id="quiz-main-card">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
